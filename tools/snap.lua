@@ -147,7 +147,8 @@ for _, d in ipairs({ 4, 5 }) do
 end
 -- the ceremony
 Game.start(game, {}, 2, 4); frames(1)
-while game.state == "play" do Game.tick(game, { crank = 0, hint = true }, 1 / 30) end
+local pl = Pilot.new(8, 0.25, 2.5)
+while game.state == "play" do Game.tick(game, Pilot.input(pl, game, 1 / 30), 1 / 30) end
 frames(30); shot("12_solved_a")
 frames(60); shot("13_solved_b")
 frames(60); shot("14_solved_c")

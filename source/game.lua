@@ -95,7 +95,7 @@ function Game.snapshot(G)
 	local stars, dots = {}, {}
 	for r = 1, B.n do stars[r] = B.star[r] end
 	for i = 1, B.n * B.n do if B.dot[i] then dots[#dots + 1] = i end end
-	G.save.current = { d = tostring(P.d), i = P.i, day = G.day, stars = table.concat(stars, ","),
+	G.save.current = { d = tostring(P.d), i = P.i, day = P.day or G.day, stars = table.concat(stars, ","),
 		dots = table.concat(dots, ","), time = P.time, hints = P.hints }
 end
 
@@ -177,7 +177,7 @@ function Game.start(G, evs, d, i)
 	local B = Board.new(p)
 	local c = (B.n + 1) // 2
 	G.play = {
-		B = B, d = d, i = i, r = c, c = c, acc = 0,
+		B = B, d = d, i = i, r = c, c = c, acc = 0, day = (d == "daily") and G.day or nil,
 		time = 0, hints = 0, flash = {}, block = {}, slides = 0,
 	}
 	local P = G.play
@@ -268,10 +268,12 @@ local function finish(G, evs)
 	local secs = math.floor(P.time + 0.5)
 	P.secs = secs
 	if P.d == "daily" then
-		local D = s.daily
-		if D.last ~= G.day then
-			D.streak = (D.last == G.day - 1) and D.streak + 1 or 1
-			D.last = G.day
+		-- the day the sky was drawn for, not today: a daily left open across
+		-- midnight counts for the day it belongs to
+		local D, day = s.daily, P.day or G.day
+		if D.last < day then
+			D.streak = (D.last == day - 1) and D.streak + 1 or 1
+			D.last = day
 		end
 		P.newBest = D.best == 0 or secs < D.best
 		if P.newBest then D.best = secs end

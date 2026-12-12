@@ -169,6 +169,18 @@ Game.start(G4, {}, "daily", 0)
 while G4.state == "play" do tick(G4, { crank = 0, hint = true }) end
 ok(G4.save.daily.streak == 7 and G4.save.feats.streak_7, "a daily the day after extends the streak to 7")
 
+-- a daily left open across midnight counts for the day it was drawn for
+local G6 = Game.new({ day = 200 })
+G6.save.daily = { last = 199, streak = 2, best = 0 }
+Game.start(G6, {}, "daily", 0)
+local sky200 = G6.play.B.p
+Game.setDay(G6, 201)
+Game.snapshot(G6)
+ok(G6.save.current.day == 200, "the snapshot keeps the day the daily was drawn for")
+while G6.state == "play" do tick(G6, { crank = 0, hint = true }) end
+ok(G6.save.daily.last == 200 and G6.save.daily.streak == 3, "finishing after midnight credits the old day")
+ok(Game.dailyPuzzle(G6) ~= sky200 or #Daily < 2, "the new day draws its own sky")
+
 -- randomized input never errors, in every state (SKILL §5)
 math.randomseed(7)
 local keys = { "upP", "downP", "leftP", "rightP", "a", "b", "up", "down", "left", "right", "any" }
