@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""build_puzzles.py: puzzles/*.txt -> source/puzzles.lua, rejecting bad skies.
+
+Each sky must be a valid Star Battle answer on connected regions, and
+starsolve.py must prove it from its regions alone (unique, no guessing) and
+land on the authored stars. Grades must never drop within a district, no sky
+may repeat (under rotation, mirroring or relabelling), and every district
+holds the size it promises. Exits non-zero on the first failure.
+"""
+import os
+import sys
+
+import starsolve as S
+from gen_puzzles import canon, LETTERS
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DISTRICTS = [("dusk", "Dusk", 5), ("evening", "Evening", 6), ("night", "Night", 7),
+             ("midnight", "Midnight", 8), ("deep", "Deep Sky", 9)]
+
+
+class Bad(Exception):
+    pass
+
+
+def parse(text, where):
+    skies, cur, head = [], None, None
+    for ln, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if s.startswith("#"):
+            parts = s[1:].split()
+            if len(parts) == 5 and parts[1] == "size" and parts[3] == "grade":
+                if cur:
+                    skies.append((head, cur))
+                head = (int(parts[0]), int(parts[2]), int(parts[4]), f"{where}:{ln}")
+                cur = []
+            continue
+        if not s:
+            continue
+        if cur is None:
+            raise Bad(f"{where}:{ln}: grid line before a '# k size n grade g' header")
+        cur.append(s)
+    if cur:
+        skies.append((head, cur))
+    return skies
+
+
+def par_seconds(n, res):
+    return int(round(15 + n * n * 1.6 + res.steps * 4 + res.maxtier * n * 4, -1))
+
+
+def check(head, rows):
+    k, n, g, where = head
+    if len(rows) != n:
+        raise Bad(f"{where}: {len(rows)} rows, size says {n}")
+    reg, sol = [], []
+    for r, row in enumerate(rows):
+        if len(row) != n:
+            raise Bad(f"{where}: row {r + 1} has {len(row)} cells, wants {n}")
+        stars = [c for c, ch in enumerate(row) if ch.isupper()]
+        if len(stars) != 1:
+            raise Bad(f"{where}: row {r + 1} has {len(stars)} stars, wants 1")
+        sol.append(stars[0])
+        for ch in row:
+            i = LETTERS.find(ch.lower())
+            if i < 0 or i >= n:
+                raise Bad(f"{where}: region letter {ch!r} out of range for size {n}")
+            reg.append(i)
+    for q in range(n):
+        if q not in reg:
+            raise Bad(f"{where}: region {LETTERS[q]} is empty")
+        if not S.connected(n, reg, q):
+            raise Bad(f"{where}: region {LETTERS[q]} is not connected")
+    if not S.check_solution(n, reg, sol):
+        raise Bad(f"{where}: the marked stars are not a valid answer")
+    res = S.solve(n, reg)
+    if not res.solved:
+        raise Bad(f"{where}: the prover stalls (ambiguous, or needs a guess)")
+    got = [res.stars[r * n:(r + 1) * n].index(True) for r in range(n)]
+    if got != sol:
+        raise Bad(f"{where}: the prover found a different answer")
+    real = S.grade(n, res)
+    if real != g:
+        raise Bad(f"{where}: header grade {g}, the prover grades it {real}")
+    return {"n": n, "reg": reg, "sol": sol, "res": res, "grade": real, "where": where}
+
+
+def lua_sky(s):
+    n = s["n"]
+    reg = "".join(str(k + 1) for k in s["reg"])
+    sol = "".join(str(c + 1) for c in s["sol"])
+    order = "".join(str(cell // n + 1) for cell, _ in s["res"].order)
+    return (f'{{ n = {n}, reg = "{reg}", sol = "{sol}", order = "{order}", '
+            f'grade = {s["grade"]}, tier = {s["res"].maxtier}, par = {par_seconds(n, s["res"])} }}')
+
+
+def build(root=HERE, out=None):
+    keys = {}
+    districts = []
+    for fname, title, n in DISTRICTS:
+        path = os.path.join(root, "puzzles", fname + ".txt")
+        skies = [check(h, rows) for h, rows in parse(open(path).read(), fname)]
+        if not skies:
+            raise Bad(f"{fname}: no skies")
+        last = -1
+        for s in skies:
+            if s["n"] != n:
+                raise Bad(f"{s['where']}: size {s['n']} in the {n}x{n} district")
+            if s["grade"] < last:
+                raise Bad(f"{s['where']}: grade {s['grade']} drops below {last}")
+            last = s["grade"]
+            key = canon(s["n"], s["reg"])
+            if key in keys:
+                raise Bad(f"{s['where']}: repeats {keys[key]}")
+            keys[key] = s["where"]
+        districts.append((title, n, skies))
+    daily = [check(h, rows) for h, rows in parse(open(os.path.join(root, "puzzles", "daily.txt")).read(), "daily")]
+    last = -1
+    for s in daily:
+        if s["grade"] < last:
+            raise Bad(f"{s['where']}: daily grade {s['grade']} drops below {last}")
+        last = s["grade"]
+        key = canon(s["n"], s["reg"])
+        if key in keys:
+            raise Bad(f"{s['where']}: repeats {keys[key]}")
+        keys[key] = s["where"]
+    if len(daily) < 7:
+        raise Bad("daily: fewer than 7 skies")
+
+    lines = ["-- Generated by build_puzzles.py from puzzles/*.txt. NEVER EDIT.",
+             "-- reg: region (1..n) per cell, row-major. sol: the star's column per row.",
+             "-- order: rows in the order the proof places their stars (the hint order).", "",
+             "Districts = {"]
+    for title, n, skies in districts:
+        lines.append(f'\t{{ name = "{title}", n = {n}, puzzles = {{')
+        for s in skies:
+            lines.append("\t\t" + lua_sky(s) + ",")
+        lines.append("\t} },")
+    lines.append("}")
+    lines.append("")
+    lines.append("Daily = {")
+    for s in daily:
+        lines.append("\t" + lua_sky(s) + ",")
+    lines.append("}")
+    total = sum(len(d[2]) for d in districts) + len(daily)
+    with open(out or os.path.join(root, "source", "puzzles.lua"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+    return total
+
+
+if __name__ == "__main__":
+    try:
+        total = build()
+    except Bad as e:
+        print("REJECTED:", e)
+        sys.exit(1)
+    print(f"ok: {total} skies proved and written to source/puzzles.lua")

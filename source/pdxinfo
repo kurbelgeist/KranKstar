@@ -1,0 +1,7 @@
+name=KranKstar
+author=Kai Kunze
+description=Slide one star into every row, column and region of the night sky, and never let two touch.
+bundleID=de.kaikunze.krankstar
+version=0.1.0
+buildNumber=1
+imagePath=images/launcher

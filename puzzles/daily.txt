@@ -1,0 +1,1082 @@
+# KranKstar daily skies, sorted by grade (the weekday picks a band).
+
+# 1 size 6 grade 124
+bdcccA
+Bdccdd
+dddCdd
+dDdddd
+ffdfEe
+ffFffe
+
+# 2 size 6 grade 124
+dddaaA
+ccdBba
+Cdddaa
+fdDdda
+fffdEa
+fFffaa
+
+# 3 size 6 grade 124
+aaAaaa
+accaBb
+cCccdb
+ddcDdb
+Edcdff
+dddddF
+
+# 4 size 6 grade 124
+dbaaaA
+dbBcca
+ddccCa
+Dddcca
+dddEcc
+dFdecc
+
+# 5 size 6 grade 124
+aaaaaA
+Beccaa
+eeCaaa
+eeaaDa
+fEeadd
+fffFdd
+
+# 6 size 6 grade 124
+aaaaaA
+bbBaaa
+Ccbdda
+ccbfDf
+cEffdf
+cffFff
+
+# 7 size 6 grade 124
+cbbbeA
+cddBee
+Ccddee
+ffDffe
+ffffEe
+fFffee
+
+# 8 size 7 grade 128
+dddAdbb
+eedddbB
+eCdddbb
+eeddDbb
+Eeedbbb
+eeFffgb
+gggggGb
+
+# 9 size 7 grade 128
+ccccAaa
+cBcccaa
+cbcCcea
+Dbcccee
+fffcccE
+ffFfeee
+fffffGe
+
+# 10 size 7 grade 128
+aaaAaaa
+aacacBb
+aCcccbb
+accdDbb
+acEddbb
+Feedddd
+fffdddG
+
+# 11 size 7 grade 128
+eeAabbd
+ceeeBbd
+Ceeeebd
+eeeeddD
+eEeeeed
+eeeefFd
+eeeGffd
+
+# 12 size 8 grade 132
+bbbbbAcc
+bdBdbbbc
+dddddbcC
+eedDcccc
+eEdddffc
+eeddFffc
+Geedffff
+eeeeeeHf
+
+# 13 size 8 grade 132
+ebfffAhc
+eBfdffhc
+eeedffhC
+efeDfhhh
+Effffffh
+egggFhfh
+eeGgghfh
+eeegghHh
+
+# 14 size 8 grade 132
+cbbbbaaA
+cccabBba
+chCaaaaa
+chcdddDa
+hhceEddd
+hFcedddd
+hhhGdddd
+Hhgggggg
+
+# 15 size 8 grade 132
+cccddAaa
+gcddddbB
+gCcccddh
+gggDddhh
+ffgggdEh
+Ffgggddh
+gfGgghhh
+ggggHhhh
+
+# 16 size 8 grade 132
+baaaaAad
+bBacdddd
+baacCaad
+baaaaaDd
+hhaEahhf
+ghaaaahF
+Ghhhaahh
+hhHhhhhh
+
+# 17 size 8 grade 132
+aaaaaaaA
+aaaaBbaa
+Ccbbbaaa
+eebbbdDa
+eeEebdda
+eeebbFda
+gggGffdd
+gHgddddd
+
+# 18 size 6 grade 227
+Abbbbb
+fbbBcc
+fbbbbC
+fdDbcc
+ffbbEc
+fFeeee
+
+# 19 size 6 grade 227
+bbccAd
+Bcccdd
+ccCcdd
+ccfffD
+cEeffd
+cffFdd
+
+# 20 size 6 grade 227
+ddaAaa
+dBbaca
+dddeCa
+Deeecc
+ffEfff
+fffffF
+
+# 21 size 6 grade 227
+bbaaAc
+bBaaac
+bbbaaC
+bddDcc
+Eddddc
+edFdcc
+
+# 22 size 6 grade 227
+bbbcaA
+Bddccc
+ddcCcc
+dDccec
+dffcEc
+dfFccc
+
+# 23 size 6 grade 227
+aaAaaa
+daaabB
+ddcCbc
+dDdccc
+ddddEc
+Fdddec
+
+# 24 size 7 grade 231
+Abbbbcc
+bbbBccc
+bbbbcCc
+gbDbfcc
+gddffcE
+gddfFff
+gGgffff
+
+# 25 size 7 grade 231
+bbAaaff
+Bbbaaaf
+bbbCaff
+bbecdDf
+bEeeedf
+bbeeedF
+bbeeGdf
+
+# 26 size 7 grade 231
+Aaaabbc
+aaaBbcc
+aaaddCg
+aaDdeeg
+dddeEgg
+dFddggg
+ddddddG
+
+# 27 size 7 grade 231
+aaaAaaa
+caaaeBa
+Caeeeee
+ccDeeee
+gceeeeE
+ggffFfe
+gGfeeee
+
+# 28 size 7 grade 231
+bbbbaaA
+eeeBbba
+edddbCa
+eeDdfaa
+Eefdfff
+efffFff
+eGggfff
+
+# 29 size 7 grade 231
+bbbAccc
+Baaaccc
+baCcccc
+bbffDdd
+bfffdgE
+fFffdgg
+ffffgGg
+
+# 30 size 7 grade 231
+bbbbbAa
+bbBbbcc
+bddbbbC
+bDbbbbb
+bdbbEee
+Fdfbgge
+fffGgee
+
+# 31 size 7 grade 231
+bbbbbaA
+dBddecc
+dbddeCe
+ddDdeee
+fggdEeg
+Fgggggg
+ffgGggg
+
+# 32 size 7 grade 232
+dAcccbb
+dddccBb
+ddcCccb
+Ddcfccb
+dffffgE
+dfFffgg
+ddfgGgg
+
+# 33 size 6 grade 233
+bbAccc
+Bbcccc
+dbccCc
+dDdccc
+deeEcc
+eeeffF
+
+# 34 size 8 grade 235
+ceeeAaaa
+ceeeaffB
+Ceeeedff
+eeeeeDff
+eeEeefff
+eegehfFf
+eGgghfhf
+gggHhhhh
+
+# 35 size 8 grade 235
+bbaaaAaa
+bbBcccaa
+bbeeCaaa
+eeeecdDa
+eeeEeega
+Fheggegg
+hheggegG
+hHeggggg
+
+# 36 size 8 grade 235
+dddcaaAf
+dbBcacff
+ddbcCcff
+dDbbccff
+ddcccEff
+dccccccF
+Gcchhfcf
+hhhHffff
+
+# 37 size 8 grade 235
+aaaAdddd
+caccccBd
+ccccCcdd
+ceccccdD
+ceEccccd
+Fefcffdd
+fffffGgg
+fHffgggg
+
+# 38 size 8 grade 236
+aaaAaddd
+chhabBdd
+Chhddddd
+eehhfdfD
+geEhfdff
+gehhffFf
+gGhhhhhf
+ghhhHhff
+
+# 39 size 8 grade 236
+Aacdddbb
+eccddddB
+eCddffdd
+eeddDfdd
+eeEggfdd
+gggggFff
+gggGgffh
+ffffffHh
+
+# 40 size 8 grade 236
+Aaaaaaaa
+addaaaBa
+adaaCcbe
+aDdaddee
+addddEee
+dddFffee
+dhhfffgG
+ddHhffff
+
+# 41 size 6 grade 238
+Abbbbb
+abbbBb
+aCcbbb
+ccdDdd
+fdddeE
+ffFffe
+
+# 42 size 6 grade 239
+bbbbAa
+bBbbac
+bbbaaC
+bbbDdc
+Eeeedf
+efFfff
+
+# 43 size 6 grade 239
+cAcbbb
+cacBdb
+Cccbdb
+cceddD
+ecEdfd
+eeedFd
+
+# 44 size 6 grade 239
+bbbbaA
+cbBbbb
+Cccbdf
+ebbbDf
+eEbfdf
+eebFff
+
+# 45 size 6 grade 239
+aAbbcc
+abbBcc
+aadddC
+ddDeec
+fdeeEc
+Feeecc
+
+# 46 size 7 grade 240
+aAabccg
+bbbBcgg
+eedbcCg
+eeDbcgg
+Eefcccg
+eeffFfg
+fffgggG
+
+# 47 size 6 grade 242
+aAbbbb
+acbbcB
+cccCcb
+Decebb
+deEeeb
+dddfFf
+
+# 48 size 7 grade 245
+Aaaaccc
+addaacB
+addCccb
+aDccebb
+ddfcEee
+ddFccce
+ddffcGg
+
+# 49 size 7 grade 245
+aAaabbb
+aabBbbb
+Caabbbb
+caaabeD
+cceeEed
+ccFeeed
+ccfggGd
+
+# 50 size 7 grade 245
+aAacbbb
+acccccB
+ffCfccc
+ffcfDcc
+Efcfddc
+effFffg
+efffgGg
+
+# 51 size 8 grade 245
+aaaaAaaa
+bbBdddac
+bebbdCac
+bedDdccc
+Eedddddc
+egddddFc
+eGdddffc
+gggddddH
+
+# 52 size 7 grade 246
+aAcbbbb
+cacbBbd
+ccCdddd
+ddddggD
+Effdggd
+effFfgd
+ffgggGg
+
+# 53 size 7 grade 247
+bbAaacc
+Bbbbbbc
+bcbCbcc
+bcccccD
+ccfgEcd
+cFfgegg
+fffggGg
+
+# 54 size 8 grade 248
+bcceeeeA
+bBceeeea
+dccCeeee
+Dccccehh
+gcfceEhh
+gcFcgehh
+gffgGhhh
+gggghhHh
+
+# 55 size 8 grade 248
+Acccbbbb
+ddccbBff
+dcCddbff
+ddddDhhf
+eEddhhhf
+eggdhhhF
+eegGhhhh
+ehhhhhHh
+
+# 56 size 8 grade 250
+aaAacccb
+accccccB
+acfCfcdb
+ecfffcDh
+Ecccfhhh
+ffffFhhh
+gGhhfffh
+hhhhhHhh
+
+# 57 size 8 grade 250
+Aaaaaaaa
+acaaddBa
+aCccddbb
+aacDddee
+accdddfE
+ccccFffe
+cgGgffff
+cgfffHhf
+
+# 58 size 8 grade 251
+bbAaafdd
+Bbffffdd
+bbbffCcd
+bbbbffcD
+bEfbffcc
+befFffcc
+beebffGc
+bbbbHhgg
+
+# 59 size 6 grade 332
+bbbaaA
+bBbaaa
+bbbbCa
+eeDdcc
+Eefddc
+eefFfc
+
+# 60 size 6 grade 332
+bbaaAa
+bBaaaa
+bbaCca
+bbbccD
+ffEedd
+Fffedd
+
+# 61 size 6 grade 334
+aAaabb
+aadBbc
+adddcC
+ddDddf
+Eedfff
+ddddFf
+
+# 62 size 6 grade 334
+bbbdAc
+bBddcc
+bddddC
+beeDff
+Eefdff
+ffFfff
+
+# 63 size 6 grade 335
+aaAccc
+Baaacd
+aacCcd
+accecD
+aEeecd
+eeffFf
+
+# 64 size 6 grade 335
+Aaabbb
+acbbBb
+aCcbbb
+ccdDeb
+cfffeE
+ccFffe
+
+# 65 size 7 grade 337
+Aabbbdd
+acccbBd
+gCddddd
+geddDff
+geEggff
+gegggfF
+gggGgff
+
+# 66 size 7 grade 339
+bbbcccA
+Bccccca
+eegddCc
+eggDddf
+eEgffff
+ggggFff
+ggGffff
+
+# 67 size 7 grade 339
+cbbbbAa
+cbbBbba
+cCbbbaa
+ccbbbbD
+cffeEdd
+ffFeffd
+Gffffdd
+
+# 68 size 7 grade 340
+bbAbddd
+Bbbbddd
+ccccCcd
+cceecdD
+cccEddg
+fFfegdg
+eeeegGg
+
+# 69 size 7 grade 340
+ebaAccc
+eBaeccc
+eeaecCf
+Deeeecf
+ggEggff
+ggggffF
+ggggGgf
+
+# 70 size 7 grade 340
+bbbaAaa
+eBbacff
+eebCcdf
+eebedDf
+Eeeeeff
+eeegggF
+egGggff
+
+# 71 size 6 grade 341
+aAaaab
+ccaaBb
+Caabbe
+cafDee
+ccfddE
+ccFfee
+
+# 72 size 8 grade 342
+ccbbbggA
+cbBbbbgg
+Cbcbbggg
+cccbhDgg
+fccEhhgg
+fFceehhg
+feeehhGg
+fffhHhhg
+
+# 73 size 8 grade 342
+Acccbbbf
+ccccBbff
+cCdccfff
+dddDcfff
+dddddEff
+dddghhhF
+dgGghhhf
+ggghhhHf
+
+# 74 size 8 grade 343
+bbbbaAae
+Bbcbbbae
+cccCbeee
+cDccceeh
+cgcgceEh
+ggggFfeh
+ggGhhhhh
+gghhhhhH
+
+# 75 size 7 grade 344
+cAcccbb
+cccbbbB
+ccCcccb
+cfffDgb
+Efefdgb
+eeeFdgb
+eegggGb
+
+# 76 size 8 grade 344
+Accfdddb
+accfdddB
+cCfffddg
+eefffDgg
+eeEffdgg
+hhhfFfgg
+hhhhggGg
+hhhHhggg
+
+# 77 size 8 grade 344
+aaaAaaaa
+acaaaaeB
+fCfaeeeb
+ffffeeDd
+ffggEhhd
+Ffghhhhd
+ggGhgghd
+gggggHhd
+
+# 78 size 8 grade 344
+Aaaacccc
+aaaaccBc
+aacCccbd
+accccddD
+aEecddff
+eegcFfff
+eeGcccff
+eggccHff
+
+# 79 size 6 grade 345
+Aaaaab
+acadBb
+aCcddb
+ccdDee
+cffddE
+ccFfff
+
+# 80 size 6 grade 345
+aaaAbb
+cccabB
+ccCbbe
+Ddccce
+fddcEe
+fFccee
+
+# 81 size 6 grade 346
+cccAaa
+caaabB
+cCcddb
+ccccDb
+ccEedb
+Ffeeeb
+
+# 82 size 6 grade 346
+aAbbbb
+accbdB
+acCddb
+eeccDd
+Effffd
+fffFdd
+
+# 83 size 6 grade 346
+cccaAa
+Bccaea
+bccCea
+dDfcee
+dffccE
+ddFcee
+
+# 84 size 6 grade 346
+bbccAa
+Bccaaa
+fdcCca
+fDfeee
+fdfffE
+ffFeee
+
+# 85 size 6 grade 347
+caAbbb
+caebdB
+Cceedd
+eeeeDd
+fEfddd
+fffFfd
+
+# 86 size 6 grade 348
+cccAaa
+cBccaa
+dbbcCa
+ddDcca
+dfddcE
+Ffddee
+
+# 87 size 6 grade 348
+bbaaaA
+dBddda
+dddcCa
+dcDcaa
+Ecccfa
+eefFfa
+
+# 88 size 8 grade 349
+Aabbbbbc
+gaBddbbc
+gaaddbCc
+gaaDddee
+gddddEee
+gggdeefF
+gGgddeeh
+ggggHhhh
+
+# 89 size 6 grade 350
+aAbbbb
+cabcbB
+ccCccb
+ecfdDb
+Effdfb
+eefFfb
+
+# 90 size 6 grade 351
+aaaAcc
+Bbdaac
+bddeaC
+fDfecc
+fdfeEc
+ffFeee
+
+# 91 size 7 grade 353
+Abbbbbd
+acccBbd
+gCeedbd
+ggeedDd
+gggEeff
+ggggeeF
+ggGggff
+
+# 92 size 7 grade 356
+aaaaaAa
+aBbcccc
+aebbccC
+eebdDdc
+feEeecc
+Fegcccc
+eegGccc
+
+# 93 size 7 grade 356
+aaAbbbb
+cbbbBgb
+Ccbbdgg
+cccDddg
+cccdeEg
+cFceeeg
+ccceegG
+
+# 94 size 7 grade 357
+cddbbaA
+ccddBae
+cCddbae
+cccDbee
+cfcdeEd
+ffFdddd
+Ggffffd
+
+# 95 size 7 grade 358
+bbbbcAa
+Bbddcae
+dbddCde
+ddDddde
+dfddddE
+dFfffee
+ffgGggg
+
+# 96 size 8 grade 358
+bbbbbAaa
+Bbaaaada
+bbccCedd
+bbbeeegD
+hfeEgggg
+hFhhhhhg
+hhhgghGg
+hhHhgggg
+
+# 97 size 7 grade 359
+caAadbb
+caffdBb
+Cfffddb
+fffDdee
+ffffddE
+fFddddd
+fdddGgd
+
+# 98 size 8 grade 363
+dddbbAaa
+dbbBaaca
+dbfbffCa
+Dffffffe
+ffeefgfE
+ffFeegfe
+fffeGgee
+hHeeeeee
+
+# 99 size 8 grade 363
+Aaaaaaaa
+aaacbbBb
+aacCbfdb
+aacfffdD
+acccfEdd
+aaFffeed
+ahffGged
+aHheeeee
+
+# 100 size 8 grade 364
+bbbbbbAa
+cbBbbbba
+Cbdddaaa
+ccdddDdd
+eEdfdddd
+effFdddd
+eefddddG
+eefhHddg
+
+# 101 size 8 grade 365
+aAaaabbb
+ddaaBbcc
+daaeccCc
+Ddaeccff
+ddEecccf
+dddehhfF
+ddeehGgf
+ddeHhhgg
+
+# 102 size 8 grade 368
+aaaAabbb
+caddabbB
+cCddaabb
+ddddDbbb
+deEfbbbb
+dehfffFb
+Gehhfhfb
+ggghhHff
+
+# 103 size 6 grade 449
+caAbbb
+ccbbbB
+cCdddb
+ecccDb
+Ecdddf
+eeeFff
+
+# 104 size 6 grade 450
+baAaac
+Badcac
+aadcCc
+dDdeff
+deeEef
+dddffF
+
+# 105 size 7 grade 450
+cccAccc
+cBcccdd
+bbccCcd
+bbbbbdD
+bbEbgdd
+Feebgdd
+ffffgGg
+
+# 106 size 7 grade 451
+Acccccb
+aaacbBb
+dddCccc
+dDddeee
+ddddEfe
+ddddefF
+dgGgggf
+
+# 107 size 7 grade 451
+Aaaaccb
+aaacccB
+aCccdeb
+aacDdeb
+affeeEb
+afFfgeb
+ffffGgg
+
+# 108 size 7 grade 451
+cccccaA
+cbBccca
+Cbaaaaa
+bbaadDa
+bffEeee
+bFffffg
+ffffGgg
+
+# 109 size 7 grade 453
+bbaAacc
+Bbbbaac
+bbbbaaC
+bDddacc
+ddfdEgc
+ddFfegg
+dffggGg
+
+# 110 size 7 grade 454
+aaAbbbb
+aaccccB
+aaaaCcc
+dDecccc
+deeEeec
+Feeegec
+fffegGc
+
+# 111 size 8 grade 454
+Aaccbbbd
+acccbdBd
+fCeebddd
+fffedddD
+fffeEddd
+ffFegdgg
+fffggGgg
+fhhHgggg
+
+# 112 size 8 grade 455
+aAaabbbb
+aaaBbccc
+afffdeeC
+aaffDecc
+gaafheEe
+ggFfheeh
+Ggggheeh
+gggghHhh
+
+# 113 size 7 grade 457
+aAaaabb
+ccaaaBe
+Caaadee
+ccdDdde
+cddfeeE
+ccFfeee
+fffgGge
+
+# 114 size 8 grade 458
+Aaabbbbd
+abBbdddd
+abaddcCd
+aaaaDddd
+addddeeE
+aadheFfe
+aGgheefe
+aagHeeee
+
+# 115 size 8 grade 458
+dddddddA
+ddBdccca
+ddddddCa
+dDddccca
+ddhdEeaa
+Fhhdeeee
+fhhdhGee
+ffhHhgge
+
+# 116 size 8 grade 459
+ccccaaaA
+ccBcddda
+bbbcCdaa
+bbeccdDa
+fbeEccaa
+Ffhggcaa
+ffhggGga
+fHhgggga
+
+# 117 size 8 grade 459
+aaAbbbbb
+aabbBdcc
+eeebbddC
+egeddDcc
+Eghfffff
+eghfffFf
+gGhfffff
+hhhHffff
+
+# 118 size 8 grade 463
+ccggggaA
+Bccgggga
+bbcCggda
+eecgggDa
+gEegffff
+gggggFff
+ghGhffhf
+ghhhHhhf
+
+# 119 size 7 grade 465
+bbbbAac
+Bcbccac
+bccCccc
+bbbccDc
+bEgccdd
+eegfffF
+ggGffff
+
+# 120 size 8 grade 471
+eaAbbbbc
+eedbbBbc
+eddbdbbC
+ehddDccc
+Ehggggff
+hhgffgFf
+hggGffff
+hHgggfff
+
