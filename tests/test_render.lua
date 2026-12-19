@@ -179,7 +179,7 @@ ok(game.play.confirm and Board.placed(game.play.B) == placed, "restart from the 
 taps.b = true; frames(2)
 ok(not game.play.confirm and Board.placed(game.play.B) == placed, "B keeps the sky")
 menu.leave(); frames(2)
-ok(game.state == "select" and saved.current and saved.current.i == 3, "leave returns to the lots and saves the sky in progress")
+ok(game.state == "select" and saved.wip and saved.wip["2:3"], "leave returns to the lots and saves the sky in progress")
 ok(menuItems <= 3, "never more than three system menu items (" .. menuItems .. ")")
 playdate.gameWillPause()
 Game.start(game, {}, 2, 3)
@@ -187,7 +187,17 @@ ok(Board.placed(game.play.B) == placed and game.play.resumed, "reopening the lot
 -- a mangled save loads safely
 saved = { preset = "Z", daily = { streak = "x" }, solved = { ["1:1"] = { t = 5 }, ["1:2"] = 7 }, current = { d = 3 } }
 local s2 = Store.load()
-ok(s2.preset == Const.PRESET_DEFAULT and s2.daily.best == 0 and next(s2.solved) == nil and s2.current == nil, "Store.load cleans a mangled save")
+ok(s2.preset == Const.PRESET_DEFAULT and s2.daily.best == 0 and next(s2.solved) == nil and next(s2.wip) == nil, "Store.load cleans a mangled save")
+saved = { wip = { ["1:2"] = { stars = 7, dots = {}, time = "x" }, [3] = {} } }
+s2 = Store.load()
+ok(s2.wip["1:2"] and s2.wip["1:2"].stars == "" and s2.wip["1:2"].time == 0 and s2.wip[3] == nil, "Store.load cleans mangled sky slots")
+-- a 1.0 save held one sky in `current`; it must survive the update into its slot
+saved = { current = { d = "4", i = 6, day = 20799, stars = "1,3", dots = "", time = 61, hints = 1 } }
+s2 = Store.load()
+ok(s2.wip["4:6"] and s2.wip["4:6"].stars == "1,3" and s2.wip["4:6"].time == 61, "a 1.0 save's sky in progress moves into its slot")
+saved = { current = { d = "daily", i = 0, day = 20799, stars = "2", dots = "", time = 5, hints = 0 } }
+s2 = Store.load()
+ok(s2.wip["daily:20799"] and s2.wip["daily:20799"].time == 5, "a 1.0 save's daily in progress moves into its day's slot")
 
 -- randomized input through the real loop
 math.randomseed(11)

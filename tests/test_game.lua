@@ -140,11 +140,11 @@ Game.start(G3, {}, 1, 2)
 Board.setStar(G3.play.B, 1, G3.play.B.sol[1])
 G3.play.B.dot[7] = true
 tick(G3, { crank = 0, leave = true })
-ok(G3.state == "select" and G3.save.current and G3.save.current.i == 2, "leave snapshots the sky")
+ok(G3.state == "select" and G3.save.wip["1:2"], "leave snapshots the sky")
 Game.start(G3, {}, 1, 2)
 ok(G3.play.resumed and G3.play.B.star[1] == G3.play.B.sol[1] and G3.play.B.dot[7], "reopening restores stars and dots")
 -- a mangled snapshot never breaks the rules
-G3.save.current = { d = "1", i = 2, day = 5, stars = "1,1,1,1,1", dots = "x,99,3", time = "z" }
+G3.save.wip["1:2"] = { stars = "1,1,1,1,1", dots = "x,99,3", time = "z" }
 Game.start(G3, {}, 1, 2)
 local clean = true
 for r = 1, G3.play.B.n do
@@ -174,12 +174,56 @@ local G6 = Game.new({ day = 200 })
 G6.save.daily = { last = 199, streak = 2, best = 0 }
 Game.start(G6, {}, "daily", 0)
 local sky200 = G6.play.B.p
+Board.setStar(G6.play.B, 1, G6.play.B.sol[1])
 Game.setDay(G6, 201)
 Game.snapshot(G6)
-ok(G6.save.current.day == 200, "the snapshot keeps the day the daily was drawn for")
+ok(G6.save.wip["daily:200"] and not G6.save.wip["daily:201"], "the snapshot keeps the day the daily was drawn for")
 while G6.state == "play" do tick(G6, { crank = 0, hint = true }) end
 ok(G6.save.daily.last == 200 and G6.save.daily.streak == 3, "finishing after midnight credits the old day")
 ok(Game.dailyPuzzle(G6) ~= sky200 or #Daily < 2, "the new day draws its own sky")
+ok(not G6.save.wip["daily:200"], "finishing the daily drops its slot")
+
+-- every unfinished sky keeps its own slot; untouched skies write nothing
+local GS = Game.new({ day = 30 })
+GS.save.solved["1:1"] = { t = 1, s = 1 }; GS.save.solved["1:2"] = { t = 1, s = 1 }
+Game.start(GS, {}, 1, 1)
+Board.setStar(GS.play.B, 1, GS.play.B.sol[1])
+tick(GS, { crank = 0, leave = true })
+Game.start(GS, {}, 1, 2)
+tick(GS, { crank = 0, leave = true })
+ok(GS.save.wip["1:1"] and not GS.save.wip["1:2"], "leaving an untouched sky writes no slot")
+Game.start(GS, {}, 1, 2)
+GS.play.B.dot[3] = true
+tick(GS, { crank = 0, leave = true })
+Game.start(GS, {}, 1, 1)
+ok(GS.play.resumed and GS.play.B.star[1] == GS.play.B.sol[1], "starting another sky does not wipe the first one's slot")
+ok(Game.inProgress(GS, 1, 1) and Game.inProgress(GS, 1, 2), "two skies in progress, two slots")
+tick(GS, { crank = 0, leave = true })
+for k = 1, 14 do GS.save.wip["5:" .. k] = { stars = "1", dots = "", time = 0, hints = 0, seq = 0 } end
+Game.start(GS, {}, 1, 1)
+Game.snapshot(GS)
+local slots = 0
+for _ in pairs(GS.save.wip) do slots = slots + 1 end
+ok(slots == Game.WIP_MAX and GS.save.wip["1:1"], "at most WIP_MAX slots, the oldest go first")
+while GS.state == "play" do tick(GS, { crank = 0, hint = true }) end
+local left = 0
+for _ in pairs(GS.save.wip) do left = left + 1 end
+ok(not GS.save.wip["1:1"] and left == Game.WIP_MAX - 1, "charting a sky drops only its slot")
+
+-- the select screen never banks crank residue across a focus change or a d-pad move
+local GR = Game.new({ day = 5 })
+tick(GR, { crank = 0, any = true, a = true })
+GR.focus, GR.tab = "tabs", 2
+tick(GR, { crank = Const.SELECT_STEP * 1.5 })
+ok(GR.selAcc ~= 0, "residue banks on the tabs")
+tick(GR, { crank = 0, downP = true })
+ok(GR.focus == "lots" and GR.selAcc == 0, "returning focus to the lots spends the residue")
+tick(GR, { crank = Const.SELECT_STEP * 0.8 })
+tick(GR, { crank = 0, downP = true })
+ok(GR.selAcc == 0, "a d-pad move spends the residue")
+local lot = GR.lots[1]
+tick(GR, { crank = Const.SELECT_STEP * 0.3 })
+ok(GR.lots[1] == lot, "a small turn after the move does not jump a lot")
 
 -- randomized input never errors, in every state (SKILL §5)
 math.randomseed(7)
