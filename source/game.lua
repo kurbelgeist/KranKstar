@@ -36,6 +36,9 @@ function Game.new(opts)
 		tab = 2, focus = "lots", lots = { 1, 1, 1, 1, 1 }, featCursor = 1, selAcc = 0,
 		demoIdx = 0, rep = {},
 	}
+	for d, D in ipairs(Districts) do
+		for i = 1, #D.puzzles do if not save.solved[key(d, i)] then G.lots[d] = i break end end
+	end
 	Game.newDemo(G)
 	return G
 end
@@ -95,7 +98,7 @@ end
 -- sky), so a quit, a sleep, a flat battery or a peek at another lot never
 -- costs a long Deep Sky. At most Game.WIP_MAX slots; the oldest goes first.
 -- An untouched sky writes nothing.
-Game.WIP_MAX = 12
+Game.WIP_MAX = 24
 
 local function wipKey(d, i, day)
 	if d == "daily" then return "daily:" .. tostring(day) end
@@ -296,7 +299,7 @@ local function finish(G, evs)
 		-- the day the sky was drawn for, not today: a daily left open across
 		-- midnight counts for the day it belongs to
 		local D, day = s.daily, P.day or G.day
-		if D.last < day then
+		if D.last < day or D.last > day + 1 then
 			D.streak = (D.last == day - 1) and D.streak + 1 or 1
 			D.last = day
 		end
@@ -314,7 +317,7 @@ local function finish(G, evs)
 			award(G, evs, "first_deep")
 			if P.hints == 0 then award(G, evs, "no_hint_deep") end
 		end
-		if P.d == 3 and secs <= 90 then award(G, evs, "fast_night") end
+		if P.d == 3 and secs <= 90 and P.hints == 0 then award(G, evs, "fast_night") end
 		local three = 0
 		for _, r in pairs(s.solved) do if r.s >= 3 then three = three + 1 end end
 		if three >= 10 then award(G, evs, "stars_10") end
@@ -328,7 +331,7 @@ local function finish(G, evs)
 end
 
 local function afterChange(G, evs)
-	checkUnits(G, evs)
+	G.play.rest = 0
 	if Board.solved(G.play.B) then finish(G, evs) end
 end
 
@@ -361,7 +364,7 @@ local function tickPlay(G, inp, dt, evs)
 		if inp.a then
 			Board.reset(B)
 			P.S = Board.states(B)
-			P.time, P.acc, P.confirm = 0, 0, nil
+			P.time, P.acc, P.confirm, P.rest = 0, 0, nil, nil
 			ev(evs, "restart")
 		elseif inp.b then
 			P.confirm = nil
@@ -370,6 +373,10 @@ local function tickPlay(G, inp, dt, evs)
 		return
 	end
 	P.time = P.time + dt
+	if P.rest and math.abs(inp.crank or 0) < 1 then
+		P.rest = P.rest + dt
+		if P.rest >= 0.6 then P.rest = nil; checkUnits(G, evs) end
+	end
 	if P.coach then
 		P.coachT = P.coachT + dt
 		if P.coach == 1 and not P.coachReg and Board.placed(B) >= 2 then P.coach, P.coachT = 2, 0 end

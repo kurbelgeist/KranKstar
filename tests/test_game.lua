@@ -76,6 +76,8 @@ for _ = 1, 20 do
 	evs = tick(G, { crank = step })
 	if has(evs, "region_ok") then chimed = true end
 end
+-- judged once the crank rests, not on every column the star passes
+for _ = 1, 40 do if has(tick(G, {}), "region_ok") then chimed = true end end
 ok(B.star[r1] == B.sol[r1], "the crank reaches the first proved column")
 ok(chimed, "its region chimes when it gets a star")
 -- a wrong second star in the same region
@@ -199,7 +201,7 @@ Game.start(GS, {}, 1, 1)
 ok(GS.play.resumed and GS.play.B.star[1] == GS.play.B.sol[1], "starting another sky does not wipe the first one's slot")
 ok(Game.inProgress(GS, 1, 1) and Game.inProgress(GS, 1, 2), "two skies in progress, two slots")
 tick(GS, { crank = 0, leave = true })
-for k = 1, 14 do GS.save.wip["5:" .. k] = { stars = "1", dots = "", time = 0, hints = 0, seq = 0 } end
+for k = 1, Game.WIP_MAX + 2 do GS.save.wip["5:" .. k] = { stars = "1", dots = "", time = 0, hints = 0, seq = 0 } end
 Game.start(GS, {}, 1, 1)
 Game.snapshot(GS)
 local slots = 0
