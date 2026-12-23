@@ -299,11 +299,13 @@ local function finish(G, evs)
 		-- the day the sky was drawn for, not today: a daily left open across
 		-- midnight counts for the day it belongs to
 		local D, day = s.daily, P.day or G.day
+		-- only the first, unaided solve of a day can set the best
+		local first = D.last ~= day
 		if D.last < day or D.last > day + 1 then
 			D.streak = (D.last == day - 1) and D.streak + 1 or 1
 			D.last = day
 		end
-		P.newBest = D.best == 0 or secs < D.best
+		P.newBest = first and P.hints == 0 and (D.best == 0 or secs < D.best)
 		if P.newBest then D.best = secs end
 		award(G, evs, "daily")
 		if D.streak >= 7 then award(G, evs, "streak_7") end

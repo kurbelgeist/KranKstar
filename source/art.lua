@@ -191,7 +191,7 @@ function Art.board(P, t, frac)
 
 	Art.regions(Bd, L)
 	-- wrong units: a moving hatch over the tint
-	local bad = wrongCells(Bd, P.S)
+	local bad = P.rest and {} or wrongCells(Bd, P.S)      -- no verdict while the star still moves
 	local hatch = ((t * 3) % 2 < 1) and HATCH or HATCH2
 	for i in pairs(bad) do
 		local x, y, w, h = inner(Bd, L, i)

@@ -251,5 +251,24 @@ for _ = 1, 20000 do
 end
 ok(good, "20000 random frames: no error, and no two stars ever share a column or touch")
 
+-- the cursor opens on the first unsolved puzzle; only an unaided first solve sets the daily best
+do
+	local GF = Game.new({ day = 500, save = { solved = { ["1:1"] = { s = 1, t = 9 }, ["1:2"] = { s = 1, t = 9 } } } })
+	ok(GF.lots[1] == 3 and GF.lots[2] == 1, "the first unsolved puzzle is preselected")
+	local function daily(best, last)
+		local GD = Game.new({ day = 500 })
+		GD.save.daily.best, GD.save.daily.last = best, last
+		Game.start(GD, {}, "daily", 0)
+		for _ = 1, 400 do
+			if GD.state ~= "play" then break end
+			Game.tick(GD, { crank = 0, hint = true }, 1 / 30)
+		end
+		return GD
+	end
+	local GD = daily(300, 499)
+	ok(GD.state == "solved" and GD.save.daily.best == 300 and not GD.play.newBest, "a hinted daily keeps the old best")
+	ok(GD.save.daily.last == 500, "but counts for the streak")
+end
+
 print(passes .. " passed, " .. fails .. " failed")
 os.exit(fails == 0 and 0 or 1)

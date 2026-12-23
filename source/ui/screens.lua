@@ -303,7 +303,7 @@ function Ui.play(G, dt)
 	local placed = Board.placed(Bd)
 	Art.text(placed .. "/" .. Bd.n, x + 78, 140, Art.fonts.big, "center")
 	-- a wrong unit says why, on a white plate
-	local msg = Ui.problem(Bd, P.S)
+	local msg = not P.rest and Ui.problem(Bd, P.S)
 	if msg then
 		local f = Art.fonts.small
 		local w = f:getTextWidth(msg) + 14
@@ -391,10 +391,10 @@ function Ui.solved(G)
 	local x = 250
 	if st > 0 then
 		local drop = math.max(0, 1 - st / 0.2)
-		Art.text("CHARTED", x, 22 - math.floor(drop * 20), Art.fonts.mid)
+		Art.text("CHARTED", x, 30 - math.floor(drop * 20), Art.fonts.mid)
 		gfx.setColor(W)
-		gfx.fillRect(x, 48, 142, 2)
-		Art.text(Art.constellationName(Bd.p, P.i), x, 54, Art.fonts.small)
+		gfx.fillRect(x, 55, 142, 2)
+		Art.text(Art.constellationName(Bd.p, P.i):gsub("^The ", ""), x, 58, Art.fonts.small)
 	end
 	if st > 0.25 then
 		Art.text(Art.clock(P.secs or P.time), x, 80, Art.fonts.big)
