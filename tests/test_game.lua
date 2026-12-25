@@ -185,6 +185,17 @@ ok(G6.save.daily.last == 200 and G6.save.daily.streak == 3, "finishing after mid
 ok(Game.dailyPuzzle(G6) ~= sky200 or #Daily < 2, "the new day draws its own sky")
 ok(not G6.save.wip["daily:200"], "finishing the daily drops its slot")
 
+-- a hint taken and its star taken down again still counts when the sky is reopened
+local GH = Game.new({ day = 300 })
+Game.start(GH, {}, "daily", 0)
+tick(GH, { crank = 0, hint = true })
+for r = 1, GH.play.B.n do GH.play.B.star[r] = 0 end
+for i = 1, GH.play.B.n * GH.play.B.n do GH.play.B.dot[i] = nil end
+tick(GH, { crank = 0, leave = true })
+ok(GH.save.wip["daily:300"] and GH.save.wip["daily:300"].hints == 1, "an emptied sky keeps its slot while it holds a hint")
+Game.start(GH, {}, "daily", 0)
+ok(GH.play.hints == 1, "the hint is still counted when the emptied sky is reopened")
+
 -- every unfinished sky keeps its own slot; untouched skies write nothing
 local GS = Game.new({ day = 30 })
 GS.save.solved["1:1"] = { t = 1, s = 1 }; GS.save.solved["1:2"] = { t = 1, s = 1 }

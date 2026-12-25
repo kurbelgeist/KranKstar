@@ -116,7 +116,8 @@ function Game.snapshot(G)
 	for i = 1, B.n * B.n do if B.dot[i] then dots[#dots + 1] = i end end
 	local wip = G.save.wip
 	local k = wipKey(P.d, P.i, P.day or G.day)
-	if not touched and #dots == 0 then wip[k] = nil return end
+	-- (a sky emptied again after a hint keeps its slot: the hint still counts)
+	if not touched and #dots == 0 and (P.hints or 0) == 0 then wip[k] = nil return end
 	G.save.wipSeq = (G.save.wipSeq or 0) + 1
 	wip[k] = { stars = table.concat(stars, ","), dots = table.concat(dots, ","), time = P.time,
 		hints = P.hints, seq = G.save.wipSeq }
